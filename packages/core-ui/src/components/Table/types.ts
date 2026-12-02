@@ -1,4 +1,8 @@
-import type { ColumnDef, OnChangeFn, SortingState } from '@tanstack/react-table'
+import type {
+  ColumnDef,
+  PaginationState,
+  SortingState,
+} from '@tanstack/react-table'
 export type TableProps<TData> = {
   /**
    * Rows to display. Keep the reference stable between renders (state, a
@@ -35,14 +39,49 @@ export type TableProps<TData> = {
    */
   sorting?: SortingState
   /**
-   * Called when the user changes the sort.
+   * Called with the new sort whenever the user changes it, in both modes.
+   * In controlled mode (`sorting` set), you must update your state here,
+   * otherwise header clicks will have no visible effect.
    */
-
-  onSortingChange?: OnChangeFn<SortingState>
+  onSortingChange?: (sorting: SortingState) => void
   /**
    * Set to true when rows arrive already sorted (for example by a server),
    * so the table does not sort them again.
    * @default false
    */
   manualSorting?: boolean
+
+  /**
+   * Shows pagination controls and splits rows into pages.
+   * @default false
+   */
+  enablePagination?: boolean
+  /**
+   * Page applied on first render when the table manages its own pagination.
+   * `pageIndex` starts at 0.
+   * @default { pageIndex: 0, pageSize: 10 }
+   */
+  initialPagination?: PaginationState
+  /**
+   * Controlled pagination state. When set, also pass `onPaginationChange`,
+   * otherwise the page buttons will have no effect.
+   */
+  pagination?: PaginationState
+  /**
+   * Called with the new pagination whenever the user changes the page, in
+   * both modes. In controlled mode (`pagination` set), you must update your
+   * state here, otherwise the page buttons will have no visible effect.
+   */
+  onPaginationChange?: (pagination: PaginationState) => void
+  /**
+   * Set to true when `data` already contains only the current page (for
+   * example from a server). Requires `rowCount`. When the sort changes,
+   * reset `pageIndex` to 0 yourself.
+   * @default false
+   */
+  manualPagination?: boolean
+  /**
+   * Total number of rows across all pages. Required with `manualPagination`.
+   */
+  rowCount?: number
 }

@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { createColumnHelper, type SortingState } from '@tanstack/react-table'
+import {
+  createColumnHelper,
+  PaginationState,
+  type SortingState,
+} from '@tanstack/react-table'
 import { Table } from '@components/Table'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 
 type Repo = {
   name: string
@@ -16,6 +20,12 @@ const repos: Repo[] = [
   { name: 'dotfiles', language: 'Shell', stars: 7 },
   { name: 'nextjs', language: 'TypeScript', stars: 15 },
 ]
+
+const manyRepos: Repo[] = Array.from({ length: 25 }, (_, i) => ({
+  name: `repo-${i + 1}`,
+  language: i % 3 === 0 ? 'JavaScript' : 'TypeScript',
+  stars: (i * 7) % 50,
+}))
 
 const columnHelper = createColumnHelper<Repo>()
 
@@ -85,4 +95,55 @@ const ControlledExample = () => {
 
 export const ControlledSorting: Story = {
   render: () => <ControlledExample />,
+}
+export const ManualSorting: Story = {
+  args: {
+    manualSorting: true,
+    initialSorting: [{ id: 'stars', desc: true }],
+  },
+}
+
+export const Paginated: Story = {
+  args: {
+    data: manyRepos,
+    enablePagination: true,
+    initialPagination: {
+      pageIndex: 0,
+      pageSize: 5,
+    },
+  },
+}
+
+export const PaginatedAndSorted: Story = {
+  args: {
+    data: manyRepos,
+    enablePagination: true,
+    initialPagination: { pageIndex: 0, pageSize: 5 },
+    initialSorting: [{ id: 'stars', desc: true }],
+  },
+}
+
+export const ServerPaginationExample = () => {
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 5,
+  })
+
+  const pageRows = useMemo(() => {
+    const start = pagination.pageIndex * pagination.pageSize
+    return manyRepos.slice(start, start + pagination.pageSize)
+  }, [pagination])
+
+  return (
+    <Table
+      data={pageRows}
+      columns={columns}
+      caption="Repositories (Server Pagination Example)"
+      enablePagination
+      manualPagination
+      pagination={pagination}
+      onPaginationChange={setPagination}
+      rowCount={manyRepos.length}
+    />
+  )
 }
