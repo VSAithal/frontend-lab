@@ -22,17 +22,14 @@ import { cn } from '@utils/cnHelper'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
 import { TablePagination } from './TablePagination'
+import { getSortKind } from './getSortKind'
+import { SortIcon } from './SortIcon'
 
 const ariaSortValue = {
   asc: 'ascending',
   desc: 'descending',
 } as const
 
-const SortIcon = ({ sorted }: { sorted: false | SortDirection }) => {
-  if (sorted === 'asc') return <ArrowUp className="ds-size-4" aria-hidden />
-  if (sorted === 'desc') return <ArrowDown className="ds-size-4" aria-hidden />
-  return <ArrowUpDown className="ds-size-4 ds-opacity-40" aria-hidden />
-}
 export function Table<TData>({
   data,
   columns,
@@ -110,6 +107,15 @@ export function Table<TData>({
                       header.column.columnDef.header,
                       header.getContext(),
                     )
+
+                const kind = canSort
+                  ? getSortKind(
+                      table.getCoreRowModel().flatRows,
+                      header.column.id,
+                    )
+                  : 'text'
+
+                console.log('kind', kind)
                 return (
                   <TableHead
                     key={header.id}
@@ -123,7 +129,7 @@ export function Table<TData>({
                         className="ds-inline-flex ds-items-center ds-gap-1 ds-rounded-sm ds-font-medium hover:ds-text-foreground focus-visible:ds-outline-none focus-visible:ds-ring-1 focus-visible:ds-ring-ring"
                       >
                         {content}
-                        <SortIcon sorted={sorted} />
+                        <SortIcon sorted={sorted} kind={kind} />
                       </button>
                     ) : (
                       content
