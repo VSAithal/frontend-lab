@@ -4,7 +4,6 @@ import {
   getSortedRowModel,
   type PaginationState,
   useReactTable,
-  type SortDirection,
   type SortingState,
   getPaginationRowModel,
 } from '@tanstack/react-table'
@@ -19,7 +18,6 @@ import {
   TableRow,
 } from '@components/primitives/table'
 import { cn } from '@utils/cnHelper'
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
 import { TablePagination } from './TablePagination'
 import { getSortKind } from './getSortKind'
