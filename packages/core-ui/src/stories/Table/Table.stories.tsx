@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   createColumnHelper,
-  PaginationState,
+  type PaginationState,
   type SortingState,
 } from '@tanstack/react-table'
 import { Table } from '@components/Table'
@@ -27,6 +27,7 @@ const manyRepos: Repo[] = Array.from({ length: 25 }, (_, i) => ({
   stars: (i * 7) % 50,
 }))
 
+const noRepos: Repo[] = []
 const columnHelper = createColumnHelper<Repo>()
 
 const columns = [
@@ -56,6 +57,30 @@ export default meta
 type Story = StoryObj<typeof Table<Repo>>
 
 export const Default: Story = {}
+
+export const Loading: Story = {
+  args: { isLoading: true },
+}
+export const LoadingPaginated: Story = {
+  args: {
+    isLoading: true,
+    enablePagination: true,
+    initialPagination: { pageIndex: 0, pageSize: 5 },
+  },
+}
+
+export const Empty: Story = {
+  args: { data: noRepos },
+}
+export const EmptyCustomMessage: Story = {
+  args: {
+    data: noRepos,
+    emptyMessage: 'This user has no public repositories.',
+  },
+}
+export const StickyHeader: Story = {
+  args: { data: manyRepos, stickyHeader: true, maxHeight: 200 },
+}
 
 export const HideCaptionTable: Story = {
   args: {
@@ -123,7 +148,7 @@ export const PaginatedAndSorted: Story = {
   },
 }
 
-export const ServerPaginationExample = () => {
+const ServerPaginationExample = () => {
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 5,
@@ -146,4 +171,7 @@ export const ServerPaginationExample = () => {
       rowCount={manyRepos.length}
     />
   )
+}
+export const ServerPagination: Story = {
+  render: () => <ServerPaginationExample />,
 }

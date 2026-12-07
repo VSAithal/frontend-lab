@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react'
 import type {
   ColumnDef,
   PaginationState,
   SortingState,
 } from '@tanstack/react-table'
+
 export type TableProps<TData> = {
   /**
    * Rows to display. Keep the reference stable between renders (state, a
@@ -84,4 +86,31 @@ export type TableProps<TData> = {
    * Total number of rows across all pages. Required with `manualPagination`.
    */
   rowCount?: number
+  /**
+   * Shows skeleton rows instead of data and sets `aria-busy`. Hides the
+   * pagination bar, so use it for the first load only.
+   * @default false
+   */
+  isLoading?: boolean
+  /**
+   * Number of skeleton rows while loading. Defaults to the page size
+   * (at most 10) when pagination is on, otherwise 5.
+   */
+  loadingRowCount?: number
+  /**
+   * Content shown when there are no rows.
+   * @default 'No data available'
+   */
+  emptyMessage?: ReactNode
+  /**
+   * Keeps the header visible while the rows scroll. Needs `maxHeight`,
+   * otherwise there is nothing to scroll.
+   * @default false
+   */
+  stickyHeader?: boolean
+  /**
+   * Maximum height of the table area before it scrolls, for example 320
+   * or '24rem'. Needed for `stickyHeader`.
+   */
+  maxHeight?: string | number
 }
