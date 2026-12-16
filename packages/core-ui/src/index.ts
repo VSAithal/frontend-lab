@@ -56,3 +56,13 @@ export type { FormHelperProps } from './components/primitives/Form/FormHelper'
 
 export { Skeleton } from './components/Skeleton'
 export type { SkeletonProps } from './components/Skeleton'
+
+export { Table } from './components/Table'
+export type { TableProps } from './components/Table'
+
+export { createColumnHelper } from '@tanstack/react-table'
+export type {
+  SortingState,
+  PaginationState,
+  ColumnDef,
+} from '@tanstack/react-table'
