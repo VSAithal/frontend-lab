@@ -1,5 +1,15 @@
 # @vsaithal/core-ui
 
+## 0.8.0
+
+### Minor Changes
+
+- 1a01441: Add a generic Table component built on TanStack Table with sorting,
+  pagination, loading and empty states, and a sticky header. Re-export
+  createColumnHelper and the ColumnDef, SortingState and PaginationState
+  types. The library build now externalizes all dependencies, which cuts
+  the published bundle size.
+
 ## 0.7.0
 
 ### Minor Changes
